@@ -219,6 +219,17 @@ backend: passthrucan
 configuration: BitRateKey = 250000
 interface: J2534 (kline) for Kvaser Hardware
 ```
+#### CSS Electronics CANsub
+* CANsub.2 / CANsub.4 over USB or Ethernet, CAN FD supported
+* Requires the [qt-cansub](https://github.com/CSS-Electronics/qt-cansub) plugin: copy `CANsub-Qt5.dll` (Windows) or `libCANsub-Qt5-x86_64.so` (Linux) from its [releases](https://github.com/CSS-Electronics/qt-cansub/releases) into the `canbus` folder that holds the other Qt CAN plugins (e.g. `qtpeakcanbus`)
+* Interface: `<device ID>-usb.local@<channel>`, `<device ID>-eth.local@<channel>` or `<IP address>@<channel>`; devices found via mDNS are listed in the CanDevice interface field
+
+CanDevice settings example:
+```
+backend: CANsub
+interface: 192.168.1.10@1
+configuration: BitRateKey = 500000;CanFdKey = true;DataBitRateKey = 2000000
+```
 ### CANdevStudio without CAN hardware
 CANdevStudio can be used without actual CAN hardware thanks to Linux's built-in emulation.
 #### VCAN
